@@ -11,3 +11,11 @@ runner = "wasi"
 
 [command.annotations.wasi]
 main-args = ["-t", "/app", "-S", "0.0.0.0:8080"]
+
+[[app]]
+name = "uas-project-web"
+owner = "mahpudabdullah"
+package = "."
+
+[app.routing]
+"/" = "run"
