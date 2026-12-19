@@ -19,12 +19,14 @@ if (isset($koneksi) && $koneksi instanceof mysqli) {
 }
 
 // Pengaturan koneksi (mendukung .env bila helper sudah dimuat)
-$host = function_exists('env_get') ? env_get('DB_HOST', 'localhost') : (getenv('DB_HOST') ?: 'localhost');
-$user = function_exists('env_get') ? env_get('DB_USER', 'root') : (getenv('DB_USER') ?: 'root');
-$pass = function_exists('env_get') ? env_get('DB_PASS', '') : (getenv('DB_PASS') ?: '');
-$db   = function_exists('env_get') ? env_get('DB_NAME', 'db_savior') : (getenv('DB_NAME') ?: 'db_savior');
-$port = (int)(function_exists('env_get') ? env_get('DB_PORT', 3306) : (getenv('DB_PORT') ?: 3306));
-$lingkungan = function_exists('env_get') ? env_get('APP_ENV', 'local') : (getenv('APP_ENV') ?: 'local');
+// Pengaturan koneksi (mendukung Laragon lokal maupun Wasmer Edge)
+$host = getenv('DB_HOST') ?: (function_exists('env_get') ? env_get('DB_HOST', 'localhost') : 'localhost');
+$user = getenv('DB_USERNAME') ?: (getenv('DB_USER') ?: (function_exists('env_get') ? env_get('DB_USER', 'root') : 'root'));
+$pass = getenv('DB_PASSWORD') ?: (getenv('DB_PASS') ?: (function_exists('env_get') ? env_get('DB_PASS', '') : ''));
+$db   = getenv('DB_NAME') ?: (function_exists('env_get') ? env_get('DB_NAME', 'db_savior') : 'db_savior');
+$port = (int)(getenv('DB_PORT') ?: (function_exists('env_get') ? env_get('DB_PORT', 3306) : 3306));
+$lingkungan = getenv('APP_ENV') ?: (function_exists('env_get') ? env_get('APP_ENV', 'local') : 'local');
+
 
 $db_error = '';
 $koneksi  = null;
