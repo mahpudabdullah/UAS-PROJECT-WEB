@@ -1,0 +1,6 @@
+kind: wasmer.io/App.v0
+owner: mahpudabdullah
+name: uas-project-web
+package: .
+scaling:
+  mode: single_concurrency
