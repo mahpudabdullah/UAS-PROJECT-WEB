@@ -63,17 +63,3 @@ if (notice && noticeClose) {
     noticeClose.addEventListener("click", () => { notice.hidden = true; });
 }
 
-document.querySelectorAll('a[href^="php/"]').forEach((link) => {
-    link.addEventListener("click", (e) => {
-        e.preventDefault();
-        const tujuan = link.getAttribute("href");
-        fetch(tujuan, { cache: "no-store" })
-            .then((r) => r.text())
-            .then((teks) => {
-                // Kode PHP mentah (diawali "<?php") berarti PHP tidak dijalankan server
-                if (/^\s*<\?php/.test(teks)) throw new Error("php-mentah");
-                window.location.href = tujuan;
-            })
-            .catch(() => { if (notice) notice.hidden = false; });
-    });
-});
